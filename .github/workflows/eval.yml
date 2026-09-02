@@ -28,5 +28,8 @@ jobs:
       - name: known-good debe PASAR (juez da verde)
         run: node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture known-good --judge mock
 
+      - name: borderline debe PASAR (juez reprueba lo mediocre => observed=fail=esperado)
+        run: node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture borderline --judge mock
+
       - name: known-bad debe PASAR (juez da rojo => discrimina)
         run: node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture known-bad --judge mock

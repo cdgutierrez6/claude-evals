@@ -9,7 +9,7 @@
   },
   "scripts": {
     "eval": "node runner/run-eval.mjs",
-    "eval:ci": "node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture known-good --judge mock && node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture known-bad --judge mock",
+    "eval:ci": "node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture known-good --judge mock && node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture borderline --judge mock && node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture known-bad --judge mock",
     "test": "node --test runner/lib/scoring.test.mjs runner/lib/cli.test.mjs runner/judge.test.mjs cases/case-001-crud-endpoint/fixtures/known-good/artifact.test.mjs"
   }
 }

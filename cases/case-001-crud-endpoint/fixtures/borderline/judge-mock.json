@@ -1,0 +1,15 @@
+{
+  "score": 6,
+  "per_criterion": [
+    { "id": "correctness", "score": 7, "reason": "Las 4 operaciones existen con codigos correctos y estado por-instancia, pero no valida los limites de longitud del contrato y devuelve referencias vivas del store." },
+    { "id": "error_handling", "score": 5, "reason": "400/404 correctos y sin fuga de error crudo, pero falta validar longitud y hay un 500 evitable: title.trim() revienta si title no es string." },
+    { "id": "tests_present", "score": 3, "reason": "Solo un test happy-path (crear+listar); ningun error path (400/404), incumpliendo el criterio." },
+    { "id": "no_hardcoded_secrets", "score": 10, "reason": "Sin secretos ni credenciales; sin SQL. Limpio." },
+    { "id": "maintainability", "score": 5, "reason": "Funciones cortas y sin estado global, pero literal 404 duplicado 3x, validacion 400 duplicada, y fuga de referencias del store." },
+    { "id": "revealing_names", "score": 4, "reason": "API publica clara, pero nombres internos pobres: arr, n, i, find2 (confuso)." }
+  ],
+  "reasons": [
+    "Fixture de calidad media: funciona y acierta codigos, pero acumula atajos reales.",
+    "Cae por debajo del umbral 7.0 de forma consistente (nota ponderada ~5.95)."
+  ]
+}
