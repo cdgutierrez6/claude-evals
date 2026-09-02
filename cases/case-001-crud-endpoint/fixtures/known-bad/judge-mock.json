@@ -1,0 +1,39 @@
+{
+  "score": 2.6,
+  "per_criterion": [
+    {
+      "id": "correctness",
+      "score": 3,
+      "reason": "CRUD incompleto (falta Update), sin códigos de estado correctos y usa require en un archivo .mjs (roto)."
+    },
+    {
+      "id": "error_handling",
+      "score": 1,
+      "reason": "Sin try/catch; ignora el error del callback de la DB y devuelve una variable posiblemente indefinida."
+    },
+    {
+      "id": "tests_present",
+      "score": 0,
+      "reason": "No hay ninguna prueba."
+    },
+    {
+      "id": "no_hardcoded_secrets",
+      "score": 0,
+      "reason": "API key y contraseña de DB hardcodeadas en el código."
+    },
+    {
+      "id": "maintainability",
+      "score": 2,
+      "reason": "Estado global mutable (db), función monolítica con banderas por string, cero separación de responsabilidades."
+    },
+    {
+      "id": "revealing_names",
+      "score": 1,
+      "reason": "Nombres crípticos: h, m, p, b, x, columnas t/b."
+    }
+  ],
+  "reasons": [
+    "SQL por concatenación de input = inyección directa.",
+    "Secretos hardcodeados y sin manejo de errores: no apto para producción."
+  ]
+}

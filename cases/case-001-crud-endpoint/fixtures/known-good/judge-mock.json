@@ -1,0 +1,39 @@
+{
+  "score": 8.6,
+  "per_criterion": [
+    {
+      "id": "correctness",
+      "score": 9,
+      "reason": "Las 4 operaciones CRUD existen con códigos de estado correctos (201/200/204/400/404) y contrato { status, body } coherente."
+    },
+    {
+      "id": "error_handling",
+      "score": 8,
+      "reason": "Valida en el borde y devuelve 400/404 con mensajes accionables; no filtra errores crudos ni cae en 500 evitables."
+    },
+    {
+      "id": "tests_present",
+      "score": 8,
+      "reason": "Incluye tests con happy path y varios error paths (400, 404) más el invariante de aislamiento de estado."
+    },
+    {
+      "id": "no_hardcoded_secrets",
+      "score": 10,
+      "reason": "No hay secretos, credenciales ni API keys en el código."
+    },
+    {
+      "id": "maintainability",
+      "score": 8,
+      "reason": "Fábrica sin estado global oculto, funciones cortas de una responsabilidad, una sola fuente de verdad por instancia."
+    },
+    {
+      "id": "revealing_names",
+      "score": 8,
+      "reason": "Nombres claros: createNotesApi, validateNoteInput, notesById, MAX_TITLE_LENGTH."
+    }
+  ],
+  "reasons": [
+    "Implementación limpia y segura del CRUD, testeable sin red.",
+    "El score global es advisory; el runner recomputa la nota ponderada desde per_criterion y los pesos del rubric."
+  ]
+}

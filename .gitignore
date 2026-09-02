@@ -1,0 +1,13 @@
+# Salidas de eval: NO deterministas (el juez real es estocástico). No se versionan.
+results/*.json
+# ...pero se conserva el directorio para el histórico.
+!results/.gitkeep
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Ruido de OS
+Thumbs.db
+Desktop.ini
+.DS_Store

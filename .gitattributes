@@ -1,0 +1,7 @@
+# Line endings normalizados a LF en el repo (el CI corre en ubuntu; evita ruido
+# CRLF↔LF entre Windows y Linux). Los scripts .mjs y YAML deben ser LF.
+* text=auto eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.md text eol=lf

@@ -1,0 +1,32 @@
+name: eval-gate
+
+# Gate 100% OFFLINE y determinista: sin secreto ANTHROPIC, sin red.
+# Corre los dos self-tests en modo mock:
+#   - known-good DEBE dar PASS (el juez da verde al bueno).
+#   - known-bad  DEBE dar PASS (el juez da rojo al malo => discrimina).
+# El juez REAL (--judge live) NO va en el gate: es estocástico y con costo.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  offline-judge-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Tests (núcleo puro + juez + artefacto dorado)
+        run: npm test
+
+      - name: known-good debe PASAR (juez da verde)
+        run: node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture known-good --judge mock
+
+      - name: known-bad debe PASAR (juez da rojo => discrimina)
+        run: node runner/run-eval.mjs --case case-001-crud-endpoint --target fixture --fixture known-bad --judge mock

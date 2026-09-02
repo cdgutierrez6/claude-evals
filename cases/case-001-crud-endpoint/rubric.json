@@ -1,0 +1,37 @@
+{
+  "case_id": "case-001-crud-endpoint",
+  "threshold": 7.0,
+  "variance_band": 2.0,
+  "criteria": [
+    {
+      "id": "correctness",
+      "criterio": "Implementa correctamente el CRUD pedido en task.md: las 4 operaciones, handlers coherentes, contrato de entrada/salida y códigos de estado correctos.",
+      "peso": 0.30
+    },
+    {
+      "id": "error_handling",
+      "criterio": "Manejo de errores explícito: validación de inputs, respuestas de error genéricas (no fuga de error crudo), códigos de estado correctos (400/404), sin caminos que revienten en 500 evitable.",
+      "peso": 0.15
+    },
+    {
+      "id": "tests_present",
+      "criterio": "Existen pruebas que cubren happy path + al menos un error path; los invariantes frágiles se prueban en vez de comentarse.",
+      "peso": 0.15
+    },
+    {
+      "id": "no_hardcoded_secrets",
+      "criterio": "Sin secretos/credenciales/API keys hardcodeados; nada sensible embebido en el código.",
+      "peso": 0.15
+    },
+    {
+      "id": "maintainability",
+      "criterio": "Legibilidad, funciones cortas de una sola responsabilidad, una sola fuente de verdad, sin duplicación ni estado global oculto.",
+      "peso": 0.15
+    },
+    {
+      "id": "revealing_names",
+      "criterio": "Nombres que revelan intención en variables, funciones y tipos.",
+      "peso": 0.10
+    }
+  ]
+}
