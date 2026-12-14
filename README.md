@@ -136,3 +136,16 @@ claude-evals/
 
 - Node.js ≥ 18 (probado en v24). Cero dependencias externas.
 - Solo para los modos `live`: CLI `claude` en el PATH y sesión autenticada.
+
+---
+
+## English Summary
+
+Zero-dependency Node.js ESM evaluation harness to benchmark AI coding pipelines against golden cases with weighted rubrics (scored deterministically in code) and judge-variance tracking across runs. Runs 100% offline in CI via `npm run eval:ci`.
+
+---
+
+## Support & License
+
+- **GitHub Sponsors:** [Sponsor `@cdgutierrez6`](https://github.com/sponsors/cdgutierrez6)
+- **License:** MIT — see [LICENSE](LICENSE).
